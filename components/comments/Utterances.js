@@ -37,12 +37,13 @@ const Utterances = ({ issueTerm }) => {
   useEffect(() => {
     const iframe = document.querySelector('iframe.utterances-frame')
     if (!iframe) return
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     LoadComments()
   }, [LoadComments])
 
   // Added `relative` to fix a weird bug with `utterances-frame` position
   return (
-    <div className="pb-6 pt-6 text-center text-gray-700 dark:text-gray-300">
+    <div className="pt-6 pb-6 text-center text-gray-700 dark:text-gray-300">
       {enableLoadComments && <button onClick={LoadComments}>Load Comments</button>}
       <div className="utterances-frame relative" id={COMMENTS_ID} />
     </div>
