@@ -17,7 +17,7 @@ yarn typecheck  # generate route types and run tsc
 yarn analyze    # Turbopack bundle analyzer
 ```
 
-Requires Node.js 22 or newer. Copy `.env.example` to `.env.local` for giscus comments and Buttondown signups.
+Requires Node.js 24 (pinned in `package.json` and `.nvmrc`). Copy `.env.example` to `.env.local` for giscus comments and Buttondown signups.
 
 ## Layout
 
