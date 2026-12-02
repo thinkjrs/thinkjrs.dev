@@ -84,7 +84,8 @@ inquirer
     },
     {
       name: 'tags',
-      message: 'Any Tags? Separate them with , or leave empty if no tags.',
+      message:
+        'Topics? Separate with commas. Choose from: Rust, Python, TypeScript, Web, Tooling, AI, Cloud, Finance, Business, Life',
       type: 'input',
     },
     {
