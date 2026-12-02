@@ -34,6 +34,8 @@ Requires Node.js 22 or newer. Copy `.env.example` to `.env.local` for giscus com
 | `data/siteMetadata.ts`       | Site name, links, GTM ID, giscus settings                                   |
 | `data/projectsData.ts`       | Cards on the Things page                                                    |
 | `data/headerNavLinks.ts`     | Navigation links                                                            |
+| `data/topics.ts`             | The 10 allowed post topics, with descriptions                               |
+| `data/legacyTagRedirects.ts` | Old tag slugs and the topics they redirect to                               |
 | `css/tailwind.css`           | Design tokens (light/dark), prose, and Shiki code styles                    |
 | `next.config.ts`             | Security headers, including the CSP                                         |
 
@@ -44,7 +46,7 @@ Front matter fields:
 ```
 title (required)
 date (required)
-tags (required, can be empty array)
+tags (required; one or more topics from data/topics.ts — the build fails on anything else)
 lastmod (optional)
 draft (optional; drafts render an "Under Construction" page and stay out of lists, feeds, and the sitemap)
 summary (optional)
@@ -60,7 +62,7 @@ Example:
 ---
 title: 'A post title'
 date: '2026-01-12'
-tags: ['rust', 'nextjs']
+tags: ['Rust', 'Web']
 draft: false
 summary: 'One or two sentences for lists, feeds, and social cards.'
 images: ['/static/images/a-post-title.webp']
