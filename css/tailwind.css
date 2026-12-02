@@ -104,6 +104,14 @@
   mask-image: linear-gradient(to bottom, black 0%, black 40%, transparent 100%);
 }
 
+/* Graph paper inside project tiles that have no screenshot */
+.grid-paper-tile {
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+
 /* Small uppercase mono label used for section headings and metadata keys */
 @utility label {
   @apply font-mono text-xs font-medium tracking-[0.08em] text-muted uppercase;
