@@ -31,14 +31,9 @@ export default async function BlogPost({ params }: PageProps<'/blog/[...slug]'>)
 
   if (frontMatter.draft) {
     return (
-      <div className="mt-24 text-center">
-        <PageTitle>
-          Under Construction{' '}
-          <span role="img" aria-label="roadwork sign">
-            🚧
-          </span>
-        </PageTitle>
-      </div>
+      <PageTitle eyebrow="§ draft" description="This entry isn't finished yet. Check back soon.">
+        Under construction
+      </PageTitle>
     )
   }
 
@@ -68,8 +63,9 @@ export default async function BlogPost({ params }: PageProps<'/blog/[...slug]'>)
         frontMatter={frontMatter}
         fileName={source.fileName}
         authorDetails={authorDetails}
-        prev={prev && { slug: prev.slug, title: prev.title }}
-        next={next && { slug: next.slug, title: next.title }}
+        toc={toc}
+        prev={prev && { slug: prev.slug, title: prev.title, entry: prev.entry }}
+        next={next && { slug: next.slug, title: next.title, entry: next.entry }}
       >
         <MDXContent components={mdxComponents} toc={toc} />
       </Layout>

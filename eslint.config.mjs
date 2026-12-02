@@ -24,7 +24,7 @@ export default defineConfig([
     },
   },
   {
-    // CommonJS config files (tailwind.config.js, prettier.config.js)
+    // CommonJS config files (prettier.config.js)
     files: ['**/*.js'],
     rules: { '@typescript-eslint/no-require-imports': 'off' },
   },

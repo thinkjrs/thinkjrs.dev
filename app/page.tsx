@@ -1,87 +1,82 @@
-import Link from '@/components/Link'
-import Tag from '@/components/Tag'
+import NextLink from 'next/link'
+import EntryList from '@/components/EntryList'
+import PageTitle from '@/components/PageTitle'
+import ProjectList from '@/components/ProjectList'
 import { BlogNewsletterForm } from '@/components/NewsletterForm'
 import siteMetadata from '@/data/siteMetadata'
-import { getAllPosts } from '@/lib/content'
+import projectsData from '@/data/projectsData'
+import { getAllPosts, getAuthor } from '@/lib/content'
 import { pageMetadata } from '@/lib/seo'
-import formatDate from '@/lib/utils/formatDate'
 
 const MAX_DISPLAY = 5
 
 export const metadata = pageMetadata({ title: siteMetadata.title, path: '/' })
 
+function SectionHeading({
+  id,
+  children,
+  href,
+  linkText,
+}: {
+  id: string
+  children: string
+  href: string
+  linkText: string
+}) {
+  return (
+    <div className="mb-4 flex items-baseline justify-between gap-4">
+      <h2 id={id} className="label">
+        {children}
+      </h2>
+      <NextLink
+        href={href}
+        className="font-mono text-xs text-muted transition-colors hover:text-accent"
+      >
+        {linkText}
+      </NextLink>
+    </div>
+  )
+}
+
 export default function Home() {
   const posts = getAllPosts()
+  const { frontMatter: author } = getAuthor('default')
 
   return (
     <>
-      <div className="divide-y divide-gray-200 dark:divide-gray-700">
-        <div className="space-y-2 pt-6 pb-8 md:space-y-5">
-          <h1 className="text-3xl leading-9 font-extrabold tracking-tight text-gray-900 sm:text-4xl sm:leading-10 md:text-6xl md:leading-14 dark:text-gray-100">
-            Latest
-          </h1>
-          <p className="text-lg leading-7 text-gray-500 dark:text-gray-400">
+      <PageTitle
+        eyebrow="§ notebook"
+        description={
+          <>
             {siteMetadata.description}
-          </p>
-        </div>
-        <ul className="divide-y divide-gray-200 dark:divide-gray-700">
-          {!posts.length && 'No posts found.'}
-          {posts.slice(0, MAX_DISPLAY).map(({ slug, date, title, summary, tags }) => (
-            <li key={slug} className="py-12">
-              <article>
-                <div className="space-y-2 xl:grid xl:grid-cols-4 xl:items-baseline xl:space-y-0">
-                  <dl>
-                    <dt className="sr-only">Published on</dt>
-                    <dd className="text-base leading-6 font-medium text-gray-500 dark:text-gray-400">
-                      <time dateTime={date}>{formatDate(date)}</time>
-                    </dd>
-                  </dl>
-                  <div className="space-y-5 xl:col-span-3">
-                    <div className="space-y-6">
-                      <div>
-                        <h2 className="text-2xl leading-8 font-bold tracking-tight">
-                          <Link href={`/blog/${slug}`} className="text-gray-900 dark:text-gray-100">
-                            {title}
-                          </Link>
-                        </h2>
-                        <div className="flex flex-wrap">
-                          {tags.map((tag) => (
-                            <Tag key={tag} text={tag} />
-                          ))}
-                        </div>
-                      </div>
-                      <div className="prose max-w-none text-gray-500 dark:text-gray-400">
-                        {summary}
-                      </div>
-                    </div>
-                    <div className="text-base leading-6 font-medium">
-                      <Link
-                        href={`/blog/${slug}`}
-                        className="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400"
-                        aria-label={`Read "${title}"`}
-                      >
-                        Read more &rarr;
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              </article>
-            </li>
-          ))}
-        </ul>
-      </div>
-      {posts.length > MAX_DISPLAY && (
-        <div className="flex justify-end text-base leading-6 font-medium">
-          <Link
-            href="/blog"
-            className="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400"
-            aria-label="all posts"
-          >
-            All Posts &rarr;
-          </Link>
-        </div>
-      )}
-      <div id="newsletter-form" className="py-12">
+            <span className="mt-3 block font-mono text-sm text-muted">
+              {author.occupation
+                ?.split('|')
+                .map((s) => s.trim().toLowerCase())
+                .join(' · ')}
+              {author.company && <> — {author.company}</>}
+            </span>
+          </>
+        }
+      >
+        {siteMetadata.author}
+      </PageTitle>
+
+      <section aria-labelledby="latest" className="mt-4">
+        <SectionHeading id="latest" href="/blog" linkText={`all ${posts.length} entries →`}>
+          § latest entries
+        </SectionHeading>
+        <EntryList posts={posts.slice(0, MAX_DISPLAY)} />
+      </section>
+
+      <section aria-labelledby="things" className="mt-16">
+        <SectionHeading id="things" href="/things" linkText="with screenshots →">
+          § things i make
+        </SectionHeading>
+        <ProjectList projects={projectsData} withImages={false} />
+      </section>
+
+      <div className="mt-16">
         <BlogNewsletterForm />
       </div>
     </>

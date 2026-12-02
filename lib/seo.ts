@@ -23,7 +23,7 @@ type PageMetadataInput = {
 
 /** Metadata for regular pages (home, lists, tags, about) */
 export function pageMetadata({ title, description, path, rssPath }: PageMetadataInput): Metadata {
-  const banner = absoluteUrl(siteMetadata.socialBanner)
+  const banner = absoluteUrl('/og.png')
   const desc = description ?? siteMetadata.description
   return {
     title,
@@ -52,7 +52,7 @@ export function pageMetadata({ title, description, path, rssPath }: PageMetadata
 
 function postImages(post: PostFrontMatter): string[] {
   const images = post.images
-  const list = !images || images.length === 0 ? [siteMetadata.socialBanner] : images
+  const list = !images || images.length === 0 ? ['/og.png'] : images
   return (typeof list === 'string' ? [list] : list).map(absoluteUrl)
 }
 

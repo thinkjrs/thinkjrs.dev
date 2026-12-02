@@ -3,6 +3,7 @@ import 'server-only'
 import fs from 'node:fs'
 import path from 'node:path'
 import matter from 'gray-matter'
+import readingTime from 'reading-time'
 import kebabCase from '@/lib/utils/kebabCase'
 
 const root = process.cwd()
@@ -24,6 +25,10 @@ export type PostFrontMatter = {
   authors?: string[]
   layout?: string
   canonicalUrl?: string
+  /** Estimated minutes to read the MDX body */
+  readingMinutes: number
+  /** 1-based chronological number among published posts (absent for drafts) */
+  entry?: number
 }
 
 export type AuthorFrontMatter = {
@@ -71,28 +76,46 @@ export function readContent(type: ContentType, slug: string) {
   return { content, data, fileName: `${slug}${ext}` }
 }
 
-function toPostFrontMatter(slug: string, data: Record<string, unknown>): PostFrontMatter {
+function toPostFrontMatter(
+  slug: string,
+  data: Record<string, unknown>,
+  content: string
+): PostFrontMatter {
   return {
-    ...(data as Omit<PostFrontMatter, 'slug' | 'date'>),
+    ...(data as Omit<PostFrontMatter, 'slug' | 'date' | 'readingMinutes'>),
     tags: (data.tags as string[] | undefined) ?? [],
     slug,
     date: toIsoDate(data.date),
     ...(data.lastmod ? { lastmod: toIsoDate(data.lastmod) } : {}),
+    readingMinutes: Math.max(1, Math.round(readingTime(content).minutes)),
   }
 }
 
 /** Front matter for a single post, including drafts */
 export function getPostFrontMatter(slug: string): PostFrontMatter | null {
   const source = readContent('blog', slug)
-  return source ? toPostFrontMatter(slug, source.data) : null
+  if (!source) return null
+  const post = toPostFrontMatter(slug, source.data, source.content)
+  if (post.draft === true) return post
+  const entry = getAllPosts().find((p) => p.slug === slug)?.entry
+  return { ...post, entry }
 }
 
-/** Published (non-draft) posts, newest first */
+let cachedPosts: PostFrontMatter[] | undefined
+
+/** Published (non-draft) posts, newest first, each numbered in publication order */
 export function getAllPosts(): PostFrontMatter[] {
-  return getSlugs('blog')
-    .map((slug) => getPostFrontMatter(slug)!)
+  if (cachedPosts && process.env.NODE_ENV === 'production') return cachedPosts
+  const posts = getSlugs('blog')
+    .map((slug) => {
+      const source = readContent('blog', slug)!
+      return toPostFrontMatter(slug, source.data, source.content)
+    })
     .filter((post) => post.draft !== true)
     .sort((a, b) => (a.date > b.date ? -1 : a.date < b.date ? 1 : 0))
+    .map((post, i, all) => ({ ...post, entry: all.length - i }))
+  cachedPosts = posts
+  return posts
 }
 
 /** Tag slug -> number of published posts with that tag */

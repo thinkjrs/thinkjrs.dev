@@ -23,7 +23,7 @@ Requires Node.js 22 or newer. Copy `.env.example` to `.env.local` for giscus com
 
 | Path                         | What it holds                                                               |
 | ---------------------------- | --------------------------------------------------------------------------- |
-| `app/`                       | Routes: pages, RSS feeds, `sitemap.ts`, `robots.ts`, and the newsletter API |
+| `app/`                       | Routes: pages, RSS feeds, `og.png` card, sitemap, robots, newsletter API    |
 | `components/`                | Shared UI; `MDXComponents.tsx` lists the components posts can use           |
 | `layouts/`                   | Post, list, and author page layouts                                         |
 | `lib/content.ts`             | Reads posts and authors from `data/`                                        |
@@ -34,8 +34,8 @@ Requires Node.js 22 or newer. Copy `.env.example` to `.env.local` for giscus com
 | `data/siteMetadata.ts`       | Site name, links, GTM ID, giscus settings                                   |
 | `data/projectsData.ts`       | Cards on the Things page                                                    |
 | `data/headerNavLinks.ts`     | Navigation links                                                            |
-| `css/`                       | Tailwind entry and Prism code styles                                        |
-| `next.config.ts`             | Security headers (including the CSP) and the SVG loader                     |
+| `css/tailwind.css`           | Design tokens (light/dark), prose, and Shiki code styles                    |
+| `next.config.ts`             | Security headers, including the CSP                                         |
 
 ## Posts
 

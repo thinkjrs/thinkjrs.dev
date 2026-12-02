@@ -8,6 +8,7 @@ import * as runtime from 'react/jsx-runtime'
 import remarkGfm from 'remark-gfm'
 import remarkMath from 'remark-math'
 import remarkCodeTitles from './remark-code-title'
+import remarkCodeLang from './remark-code-lang'
 import remarkTocHeadings, { type TocHeading } from './remark-toc-headings'
 import remarkImgToJsx from './remark-img-to-jsx'
 // Rehype packages
@@ -15,10 +16,17 @@ import rehypeSlug from 'rehype-slug'
 import rehypeAutolinkHeadings from 'rehype-autolink-headings'
 import rehypeKatex from 'rehype-katex'
 import rehypeCitation from 'rehype-citation'
-import rehypePrismPlus from 'rehype-prism-plus'
+import rehypePrettyCode, { type Options as PrettyCodeOptions } from 'rehype-pretty-code'
 import rehypePresetMinify from 'rehype-preset-minify'
 
 const root = process.cwd()
+
+const prettyCodeOptions: PrettyCodeOptions = {
+  theme: { light: 'github-light', dark: 'github-dark-dimmed' },
+  // Use the notebook's own code background instead of the theme's
+  keepBackground: false,
+  defaultLang: 'plaintext',
+}
 
 /**
  * Compiles an MDX body (front matter already stripped) into a server component.
@@ -33,6 +41,7 @@ export async function compileMdx(source: string) {
       [remarkTocHeadings, { exportRef: toc }],
       remarkGfm,
       remarkCodeTitles,
+      remarkCodeLang,
       remarkMath,
       remarkImgToJsx,
     ],
@@ -41,7 +50,7 @@ export async function compileMdx(source: string) {
       rehypeAutolinkHeadings,
       rehypeKatex,
       [rehypeCitation, { path: path.join(root, 'data') }],
-      [rehypePrismPlus, { ignoreMissing: true }],
+      [rehypePrettyCode, prettyCodeOptions],
       rehypePresetMinify,
     ],
   })

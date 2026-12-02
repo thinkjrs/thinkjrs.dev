@@ -1,104 +1,66 @@
 'use client'
 
-import { useState } from 'react'
-import Link from '@/components/Link'
-import Tag from '@/components/Tag'
+import { useState, type ReactNode } from 'react'
+import EntryList from '@/components/EntryList'
+import PageTitle from '@/components/PageTitle'
 import Pagination from '@/components/Pagination'
 import { BlogNewsletterForm } from '@/components/NewsletterForm'
 import type { PostFrontMatter } from '@/lib/content'
-import formatDate from '@/lib/utils/formatDate'
 
 type Props = {
   posts: PostFrontMatter[]
-  title: string
+  title: ReactNode
+  eyebrow?: ReactNode
+  description?: ReactNode
   initialDisplayPosts?: PostFrontMatter[]
   pagination?: { currentPage: number; totalPages: number }
 }
 
-export default function ListLayout({ posts, title, initialDisplayPosts = [], pagination }: Props) {
+export default function ListLayout({
+  posts,
+  title,
+  eyebrow,
+  description,
+  initialDisplayPosts = [],
+  pagination,
+}: Props) {
   const [searchValue, setSearchValue] = useState('')
-  const filteredBlogPosts = posts.filter((frontMatter) => {
-    const searchContent = frontMatter.title + frontMatter.summary + frontMatter.tags.join(' ')
-    return searchContent.toLowerCase().includes(searchValue.toLowerCase())
-  })
+  const query = searchValue.trim().toLowerCase()
+  const filteredBlogPosts = posts.filter((post) =>
+    (post.title + post.summary + post.tags.join(' ')).toLowerCase().includes(query)
+  )
 
-  // If initialDisplayPosts exist, display it if no searchValue is specified
+  // Show the current page until the reader searches; then search every post
   const displayPosts =
-    initialDisplayPosts.length > 0 && !searchValue ? initialDisplayPosts : filteredBlogPosts
+    initialDisplayPosts.length > 0 && !query ? initialDisplayPosts : filteredBlogPosts
 
   return (
     <>
-      <div className="divide-y">
-        <div className="space-y-2 pt-6 pb-8 md:space-y-5">
-          <h1 className="text-3xl leading-9 font-extrabold tracking-tight text-gray-900 sm:text-4xl sm:leading-10 md:text-6xl md:leading-14 dark:text-gray-100">
-            {title}
-          </h1>
-          <div className="relative max-w-lg">
-            <input
-              aria-label="Search articles"
-              type="text"
-              onChange={(e) => setSearchValue(e.target.value)}
-              placeholder="Search articles"
-              className="block w-full rounded-md border border-gray-300 bg-white px-4 py-2 text-gray-900 focus:border-primary-500 focus:ring-primary-500 dark:border-gray-900 dark:bg-gray-800 dark:text-gray-100"
-            />
-            <svg
-              className="absolute top-3 right-3 h-5 w-5 text-gray-400 dark:text-gray-300"
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-              />
-            </svg>
-          </div>
-        </div>
-        <ul>
-          {!filteredBlogPosts.length && 'No posts found.'}
-          {displayPosts.map((frontMatter) => {
-            const { slug, date, title, summary, tags } = frontMatter
-            return (
-              <li key={slug} className="py-4">
-                <article className="space-y-2 xl:grid xl:grid-cols-4 xl:items-baseline xl:space-y-0">
-                  <dl>
-                    <dt className="sr-only">Published on</dt>
-                    <dd className="text-base leading-6 font-medium text-gray-500 dark:text-gray-400">
-                      <time dateTime={date}>{formatDate(date)}</time>
-                    </dd>
-                  </dl>
-                  <div className="space-y-3 xl:col-span-3">
-                    <div>
-                      <h3 className="text-2xl leading-8 font-bold tracking-tight">
-                        <Link href={`/blog/${slug}`} className="text-gray-900 dark:text-gray-100">
-                          {title}
-                        </Link>
-                      </h3>
-                      <div className="flex flex-wrap">
-                        {tags.map((tag) => (
-                          <Tag key={tag} text={tag} />
-                        ))}
-                      </div>
-                    </div>
-                    <div className="prose max-w-none text-gray-500 dark:text-gray-400">
-                      {summary}
-                    </div>
-                  </div>
-                </article>
-              </li>
-            )
-          })}
-        </ul>
-        <div id="newsletter-form" className="py-12">
-          <BlogNewsletterForm />
-        </div>
+      <PageTitle eyebrow={eyebrow} description={description}>
+        {title}
+      </PageTitle>
+      <div className="relative mb-8 max-w-md">
+        <label htmlFor="search" className="sr-only">
+          Search entries
+        </label>
+        <span className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 font-mono text-sm text-muted">
+          /
+        </span>
+        <input
+          id="search"
+          type="search"
+          onChange={(e) => setSearchValue(e.target.value)}
+          placeholder={`search ${posts.length} entries`}
+          className="w-full rounded-md border border-rule-strong bg-surface py-2 pr-3 pl-7 font-mono text-sm text-ink outline-none focus:border-accent"
+        />
       </div>
-      {pagination && pagination.totalPages > 1 && !searchValue && (
+      <EntryList posts={displayPosts} />
+      {pagination && pagination.totalPages > 1 && !query && (
         <Pagination currentPage={pagination.currentPage} totalPages={pagination.totalPages} />
       )}
+      <div className="mt-12">
+        <BlogNewsletterForm />
+      </div>
     </>
   )
 }
