@@ -20,7 +20,7 @@ export default function Things() {
           <>
             Explore my projects, businesses, apps, open-source software, and featured writings.
             <span className="mt-3 block font-mono text-sm text-muted">
-              I build for the web in Python and JavaScript on{' '}
+              I build in Rust, TypeScript, and Python on{' '}
               <Link href="https://github.com/thinkjrs" className="text-ink hover:text-accent">
                 github/thinkjrs
               </Link>{' '}
