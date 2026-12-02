@@ -1,10 +1,9 @@
 import '@/css/tailwind.css'
-import '@/css/prism.css'
 import 'katex/dist/katex.css'
 
 import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
-import { Inter } from 'next/font/google'
+import { IBM_Plex_Mono, IBM_Plex_Sans } from 'next/font/google'
 import { GoogleTagManager } from '@next/third-parties/google'
 
 import siteMetadata from '@/data/siteMetadata'
@@ -13,7 +12,19 @@ import SectionContainer from '@/components/SectionContainer'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 
-const inter = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-inter' })
+const plexSans = IBM_Plex_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  style: ['normal', 'italic'],
+  display: 'swap',
+  variable: '--font-plex-sans',
+})
+const plexMono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  display: 'swap',
+  variable: '--font-plex-mono',
+})
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteMetadata.siteUrl),
@@ -37,19 +48,22 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#ffffff',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f6f4ee' },
+    { media: '(prefers-color-scheme: dark)', color: '#131312' },
+  ],
 }
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} scroll-smooth`}
+      className={`${plexSans.variable} ${plexMono.variable} scroll-smooth`}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <GoogleTagManager gtmId={siteMetadata.gtmId} />
-      <body className="bg-white text-black antialiased dark:bg-gray-900 dark:text-white">
+      <body className="relative isolate min-h-screen">
         <noscript>
           <iframe
             src={`https://www.googletagmanager.com/ns.html?id=${siteMetadata.gtmId}`}
@@ -58,11 +72,15 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             style={{ display: 'none', visibility: 'hidden' }}
           ></iframe>
         </noscript>
+        <div
+          aria-hidden
+          className="grid-paper pointer-events-none absolute inset-x-0 top-0 -z-10 h-[32rem]"
+        />
         <ThemeProvider>
           <SectionContainer>
-            <div className="flex h-screen flex-col justify-between">
+            <div className="flex min-h-screen flex-col">
               <Header />
-              <main className="mb-auto">{children}</main>
+              <main className="flex-1">{children}</main>
               <Footer />
             </div>
           </SectionContainer>

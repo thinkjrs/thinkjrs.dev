@@ -1,10 +1,8 @@
-import Link from '@/components/Link'
 import Tag from '@/components/Tag'
-import { BlogNewsletterForm } from '@/components/NewsletterForm'
+import PageTitle from '@/components/PageTitle'
 import siteMetadata from '@/data/siteMetadata'
-import { getAllTags } from '@/lib/content'
+import { getAllPosts, getAllTags } from '@/lib/content'
 import { pageMetadata } from '@/lib/seo'
-import kebabCase from '@/lib/utils/kebabCase'
 
 export const metadata = pageMetadata({
   title: `Tags - ${siteMetadata.author}`,
@@ -14,33 +12,33 @@ export const metadata = pageMetadata({
 
 export default function Tags() {
   const tags = getAllTags()
-  const sortedTags = Object.keys(tags).sort((a, b) => tags[b] - tags[a])
+  const groups = new Map<string, string[]>()
+  for (const tag of Object.keys(tags).sort()) {
+    const letter = /[a-z]/.test(tag[0]) ? tag[0] : '#'
+    groups.set(letter, [...(groups.get(letter) ?? []), tag])
+  }
 
   return (
     <>
-      <div className="flex flex-col items-start justify-start divide-y divide-gray-200 md:mt-24 md:flex-row md:items-center md:justify-center md:space-x-6 md:divide-y-0 dark:divide-gray-700">
-        <div className="space-x-2 pt-6 pb-8 md:space-y-5">
-          <h1 className="text-3xl leading-9 font-extrabold tracking-tight text-gray-900 sm:text-4xl sm:leading-10 md:border-r-2 md:px-6 md:text-6xl md:leading-14 dark:text-gray-100">
-            Tags
-          </h1>
-        </div>
-        <div className="flex max-w-lg flex-wrap">
-          {sortedTags.length === 0 && 'No tags found.'}
-          {sortedTags.map((t) => (
-            <div key={t} className="mt-2 mr-5 mb-2">
-              <Tag text={t} />
-              <Link
-                href={`/tags/${kebabCase(t)}`}
-                className="-ml-2 text-sm font-semibold text-gray-600 uppercase dark:text-gray-300"
-              >
-                {` (${tags[t]})`}
-              </Link>
-            </div>
-          ))}
-        </div>
-      </div>
-      <div id="newsletter-form" className="py-12">
-        <BlogNewsletterForm />
+      <PageTitle
+        eyebrow="§ index"
+        description={`${Object.keys(tags).length} tags across ${getAllPosts().length} entries.`}
+      >
+        Tags
+      </PageTitle>
+      <div className="columns-2 gap-8 border-t border-rule pt-8 sm:columns-3 lg:columns-4">
+        {[...groups].map(([letter, list]) => (
+          <section key={letter} className="mb-6 break-inside-avoid">
+            <h2 className="mb-2 font-mono text-sm font-semibold text-accent uppercase">{letter}</h2>
+            <ul className="space-y-1">
+              {list.map((t) => (
+                <li key={t}>
+                  <Tag text={t} count={tags[t]} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
       </div>
     </>
   )

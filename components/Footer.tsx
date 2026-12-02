@@ -1,23 +1,36 @@
 import Link from './Link'
 import siteMetadata from '@/data/siteMetadata'
-import SocialIcon from '@/components/social-icons'
+
+const links = [
+  { href: '/feed.xml', label: 'rss' },
+  { href: siteMetadata.github, label: 'github' },
+  { href: siteMetadata.linkedin, label: 'linkedin' },
+  { href: siteMetadata.twitter, label: 'x' },
+  { href: `mailto:${siteMetadata.email}`, label: 'email' },
+]
 
 export default function Footer() {
   return (
-    <footer>
-      <div className="mt-16 flex flex-col items-center">
-        <div className="mb-3 flex space-x-4">
-          <SocialIcon kind="mail" href={`mailto:${siteMetadata.email}`} size={6} />
-          <SocialIcon kind="github" href={siteMetadata.github} size={6} />
-          <SocialIcon kind="linkedin" href={siteMetadata.linkedin} size={6} />
-          <SocialIcon kind="twitter" href={siteMetadata.twitter} size={6} />
-        </div>
-        <div className="mb-2 flex space-x-2 text-sm text-gray-500 dark:text-gray-400">
-          <div>{`${siteMetadata.author} © ${new Date().getFullYear()}`}</div>
-          <div>{` • `}</div>
-          <Link href="/">{siteMetadata.title}</Link>
-        </div>
-      </div>
+    <footer className="mt-24 flex flex-col gap-4 border-t border-rule py-8 font-mono text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+      <p>
+        © {new Date().getFullYear()} {siteMetadata.author}
+      </p>
+      <ul className="flex flex-wrap gap-x-4 gap-y-2">
+        {links.map(({ href, label }) => (
+          <li key={label}>
+            {/* RSS is same-origin but not a page, so use a plain anchor */}
+            {href.startsWith('/') ? (
+              <a href={href} className="transition-colors hover:text-accent">
+                {label}
+              </a>
+            ) : (
+              <Link href={href} className="transition-colors hover:text-accent">
+                {label}
+              </Link>
+            )}
+          </li>
+        ))}
+      </ul>
     </footer>
   )
 }

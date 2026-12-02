@@ -9,9 +9,9 @@ export default function LinkedInFollowButton({ children }: { children?: ReactNod
       href={FOLLOW_URL}
       target="_blank"
       rel="noopener noreferrer"
-      className="mr-2 mb-2 inline-block rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-medium text-white no-underline hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 focus:outline-hidden dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
+      className="not-prose inline-block rounded-md border border-ink px-4 py-2 font-mono text-sm font-medium text-ink no-underline transition-colors hover:bg-ink hover:text-paper"
     >
-      {children || `Follow me on LinkedIn`}
+      {children || 'follow on linkedin →'}
     </a>
   )
 }

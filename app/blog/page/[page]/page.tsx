@@ -30,7 +30,8 @@ export default async function BlogPage({ params }: PageProps<'/blog/page/[page]'
         POSTS_PER_PAGE * pageNumber
       )}
       pagination={{ currentPage: pageNumber, totalPages: totalPages() }}
-      title="All Posts"
+      eyebrow={`§ entries · page ${pageNumber}`}
+      title="All entries"
     />
   )
 }

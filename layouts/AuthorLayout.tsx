@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
-import SocialIcon from '@/components/social-icons'
 import Image from '@/components/Image'
+import Link from '@/components/Link'
+import PageTitle from '@/components/PageTitle'
 import { BlogNewsletterForm } from '@/components/NewsletterForm'
 import type { AuthorFrontMatter } from '@/lib/content'
 
@@ -13,38 +14,47 @@ export default function AuthorLayout({
 }) {
   const { name, avatar, occupation, company, email, twitter, linkedin, github } = frontMatter
 
+  const facts: { key: string; value: ReactNode }[] = [
+    company && { key: 'at', value: company },
+    email && { key: 'email', value: <Link href={`mailto:${email}`}>{email}</Link> },
+    github && { key: 'github', value: <Link href={github}>{github.replace('https://', '')}</Link> },
+    linkedin && {
+      key: 'linkedin',
+      value: <Link href={linkedin}>{linkedin.replace('https://www.', '')}</Link>,
+    },
+    twitter && {
+      key: 'x',
+      value: <Link href={twitter}>{twitter.replace(/^https:\/\/(twitter|x)\.com\//, '@')}</Link>,
+    },
+  ].filter(Boolean) as { key: string; value: ReactNode }[]
+
   return (
     <>
-      <div className="divide-y">
-        <div className="space-y-2 pt-6 pb-8 md:space-y-5">
-          <h1 className="text-3xl leading-9 font-extrabold tracking-tight text-gray-900 sm:text-4xl sm:leading-10 md:text-6xl md:leading-14 dark:text-gray-100">
-            About
-          </h1>
-        </div>
-        <div className="items-start space-y-2 xl:grid xl:grid-cols-3 xl:space-y-0 xl:gap-x-8">
-          <div className="flex flex-col items-center space-x-2 pt-8">
-            {avatar && (
-              <Image
-                src={avatar}
-                alt="avatar"
-                width={192}
-                height={192}
-                className="h-48 w-48 rounded-full"
-              />
-            )}
-            <h3 className="pt-4 pb-2 text-2xl leading-8 font-bold tracking-tight">{name}</h3>
-            <div className="text-gray-500 dark:text-gray-400">{occupation}</div>
-            <div className="text-gray-500 dark:text-gray-400">{company}</div>
-            <div className="flex space-x-3 pt-6">
-              <SocialIcon kind="mail" href={`mailto:${email}`} />
-              <SocialIcon kind="github" href={github} />
-              <SocialIcon kind="linkedin" href={linkedin} />
-              <SocialIcon kind="twitter" href={twitter} />
-            </div>
-          </div>
-          <div className="prose max-w-none pt-8 pb-8 xl:col-span-2 dark:prose-dark">{children}</div>
-        </div>
-        <div id="newsletter-form" className="p-12">
+      <PageTitle eyebrow="§ about" description={occupation}>
+        {name}
+      </PageTitle>
+      <div className="grid gap-12 border-t border-rule pt-10 lg:grid-cols-[13rem_minmax(0,1fr)]">
+        <aside>
+          {avatar && (
+            <Image
+              src={avatar}
+              alt={name}
+              width={208}
+              height={208}
+              className="w-40 rounded-md border border-rule object-cover lg:w-full"
+            />
+          )}
+          <dl className="mt-6 space-y-3 font-mono text-xs">
+            {facts.map(({ key, value }) => (
+              <div key={key}>
+                <dt className="text-muted">{key}</dt>
+                <dd className="mt-0.5 break-words text-ink [&_a]:hover:text-accent">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </aside>
+        <div className="prose-notebook prose max-w-none lg:border-l lg:border-margin-line lg:pl-8">
+          {children}
           <BlogNewsletterForm />
         </div>
       </div>

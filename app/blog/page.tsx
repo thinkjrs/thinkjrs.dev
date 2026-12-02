@@ -9,10 +9,12 @@ export default function Blog() {
   const posts = getAllPosts()
   return (
     <ListLayout
+      eyebrow="§ entries"
+      title="All entries"
+      description={siteMetadata.description}
       posts={posts}
       initialDisplayPosts={posts.slice(0, POSTS_PER_PAGE)}
       pagination={{ currentPage: 1, totalPages: Math.ceil(posts.length / POSTS_PER_PAGE) }}
-      title="All Posts"
     />
   )
 }

@@ -21,7 +21,13 @@ export async function generateMetadata({ params }: PageProps<'/tags/[tag]'>) {
 
 export default async function TagPage({ params }: PageProps<'/tags/[tag]'>) {
   const { tag } = await params
-  // Capitalize first letter and convert space to dash
-  const title = tag[0].toUpperCase() + tag.split(' ').join('-').slice(1)
-  return <ListLayout posts={getPostsByTag(tag)} title={title} />
+  const posts = getPostsByTag(tag)
+  return (
+    <ListLayout
+      eyebrow="§ tag"
+      title={`#${tag}`}
+      description={`${posts.length} ${posts.length === 1 ? 'entry' : 'entries'} · rss at /tags/${tag}/feed.xml`}
+      posts={posts}
+    />
+  )
 }
