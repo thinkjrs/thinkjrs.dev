@@ -1,43 +1,37 @@
 ---
 name: Jason R. Stevens, CFA
 avatar: /static/images/avatar.png
-occupation: Co-founder | Developer | Quant
-company: Tincre, Recondite Capital, University of Chicago
+occupation: Technical co-founder
+company: b00st.com
 email: jason@thinkjrs.dev
-twitter: https://twitter.com/thinkjrs
+twitter: https://x.com/thinkjrs
 linkedin: https://www.linkedin.com/in/thinkjrs
 github: https://github.com/thinkjrs
 ---
 
 I love encountering undefined and difficult to solve, understand, or digest problems.
 
-## Tincre
+## b00st.com
 
-At [Tincre](https://tincre.com) we harmonize the business of the web. We build software and services that dynamically assess, value, and bound asset risk premia to fundamentally alter the business processes of digital creation.
+I'm the technical co-founder of [b00st.com](https://b00st.com), advertising software and a managed ad team for music and entertainment. [Philip Muellerschoen](https://b00st.com/about) and I founded it in 2019; he runs sales and operations as CEO, and I'm the Chief Technology & Financial Officer. We're both former musicians, and we remember what it was like to drag people to our shows.
 
-_Everything is valuable to something._ Tincre brands connect that something with value.
+b00st.com runs ads for music, shows, and entertainment on Meta, Google, YouTube, TikTok, Snapchat, Reddit, X, Spotify, streaming TV, and digital out-of-home, all from one budget. Artists, labels, managers, agencies, venues, and promoters choose a goal, add a link and their creative, set a budget, and launch, usually in a few minutes and without needing their own ad accounts. From there, campaigns A/B test creative, copy, audiences, and placements, and budget shifts around the clock toward what works, through each ad platform's API in real time.
 
-Our brands:
+### What I build
 
-- [b00st.com](https://b00st.com)
-- [b00st.com blog](https://blog.b00st.com)
-- [Slightly Sharpe](https://slightlysharpe.com)
-- [Phund](https://phund.xyz),
-- [Tincre Developer Platform](https://tincre.dev), and
-- [Tincre Investor Relations](https://investor.tincre.com).
+- **The platform.** I architect and engineer the core advertising platform, turning complex ad deployment into scalable, one-click software.
+- **Risk management, applied to ads.** I bring quantitative portfolio theory, stochastic modeling, and algorithmic risk controls to campaign budgets to cut ad waste and make every dollar of spend work harder.
 
-## Recondite Capital
+My background is quantitative finance: I'm a CFA charterholder with an M.S. in Financial Mathematics from the University of Chicago, and that's the lens I bring to ad budgets.
 
-I own and operate an Investment Advisor, [Recondite Capital](https://reconditecapital.com), registered in Illinois state. Absolutely no commentary herein regards investment advice, recommendations, or solicitations to buy and/or sell securities.
+### By the numbers
 
-## University of Chicago
+As of November 2026, b00st.com has run 10,000+ campaigns for 10,000+ users and served more than 1 billion impressions. We've sold tickets in nearly every major venue in the U.S. and driven fan engagement in more than 40 countries.
 
-I am a teaching assistant for the FX Derivatives Course taught by [Tony Capozzoli](https://www.linkedin.com/in/tonycapozzoli/) within the [Financial Mathematics department](https://https://finmath.uchicago.edu/) at the University of Chicago.
+- **John Legend:** 45x return on ad spend on ticket sales, our best ticketing campaign.
+- **Nitro Circus:** 24,856 tickets attributed to ads across an 18-stadium tour, at a 4.19x return on ad spend.
+- **Video premieres:** an average cost per video view of $0.012 across 200 premieres in 2024.
 
-I also earned my Master of Science in Financial Mathematics from this department.
+Clients include Sony Music, Universal Music, Warner Music Group, Downtown Records, and 300 Entertainment.
 
-✨ [Hire our students](https://finmath.uchicago.edu/hire-finmath/) ✨
-
-## The Web
-
-You can actively catch me on [Stack Overflow](https://stackoverflow.com/users/5369706/jason-r-stevens-cfa?tab=profile), [Gitlab](https://gitlab.com/thinkjrs), [Github](https://github.com/thinkjrs) and [Twitter](https://twitter.com/thinkjrs).
+[Start a campaign on b00st.com →](https://b00st.com)
