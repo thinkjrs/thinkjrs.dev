@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next'
+import { legacyTagRedirects } from './data/legacyTagRedirects'
 
 // You might need to insert additional domains in script-src if you are using external services.
 // 'unsafe-eval' stays because Google Tag Manager custom JavaScript variables need it.
@@ -58,6 +59,13 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   // These read their own files from disk when loaded, so they must run unbundled
   serverExternalPackages: ['uglify-js', 'rehype-citation'],
+  // Old tag pages and feeds point to the topic their posts moved to
+  async redirects() {
+    return Object.entries(legacyTagRedirects).flatMap(([from, to]) => [
+      { source: `/tags/${from}`, destination: `/tags/${to}`, permanent: true },
+      { source: `/tags/${from}/feed.xml`, destination: `/tags/${to}/feed.xml`, permanent: true },
+    ])
+  },
   async headers() {
     return [
       {

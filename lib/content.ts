@@ -5,6 +5,7 @@ import path from 'node:path'
 import matter from 'gray-matter'
 import readingTime from 'reading-time'
 import kebabCase from '@/lib/utils/kebabCase'
+import { topicNames } from '@/data/topics'
 
 const root = process.cwd()
 const MDX_EXTENSIONS = ['.mdx', '.md']
@@ -81,6 +82,15 @@ function toPostFrontMatter(
   data: Record<string, unknown>,
   content: string
 ): PostFrontMatter {
+  const unknownTags = ((data.tags as string[] | undefined) ?? []).filter(
+    (tag) => !topicNames.includes(tag)
+  )
+  if (unknownTags.length) {
+    throw new Error(
+      `data/blog/${slug}: unknown tag(s) ${unknownTags.map((t) => `"${t}"`).join(', ')}. ` +
+        `Use one of the topics in data/topics.ts: ${topicNames.join(', ')}.`
+    )
+  }
   return {
     ...(data as Omit<PostFrontMatter, 'slug' | 'date' | 'readingMinutes'>),
     tags: (data.tags as string[] | undefined) ?? [],
